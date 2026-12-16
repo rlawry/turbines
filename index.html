@@ -9,11 +9,11 @@
   *{box-sizing:border-box;margin:0;padding:0}
   body{min-height:100vh;display:flex;flex-direction:column;background:#0b2a4a;color:#ffffff;font-family:"Helvetica Neue",Arial,sans-serif;text-align:center}
   main{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:48px 20px}
-  .title{width:min(420px,80vw)}
   h1 svg{display:block;width:100%;height:auto;fill:#ffffff}
-  .brand{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 36px;margin-bottom:36px}
-  .turbine{width:150px;height:195px}
-  .waves{display:block;width:min(280px,70vw);margin:16px auto 0}
+  .brand{display:grid;grid-template-columns:26fr 70fr;column-gap:4%;align-items:center;width:100%;max-width:600px;margin-bottom:36px}
+  .title{min-width:0}
+  .turbine{display:block;width:100%;height:auto}
+  .waves{display:block;width:100%;height:auto;margin-top:4%}
   .buttons{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;width:100%;max-width:700px}
   a.btn{flex:1 1 280px;display:flex;align-items:center;justify-content:center;min-height:120px;padding:24px;font-size:1.6rem;font-weight:700;text-decoration:none;border:4px solid transparent}
   .register{background:#ffc52e;color:#0b2a4a}
@@ -25,12 +25,17 @@
   .split a{flex:1;min-width:0;max-width:120px;padding-left:2px;padding-right:2px}
   .split a{background:#ffffff;color:#0b2a4a;padding:10px 12px;font-size:1rem;text-decoration:none;border:3px solid transparent}
   a.tile:focus-visible,.split a:focus-visible{outline:4px solid #35b6e6;outline-offset:4px}
-  .heja{width:100%;max-width:700px;margin-top:20px;background:#14416e;border-radius:6px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
-  .heja p{flex:1 1 100%}
-  .heja strong{white-space:nowrap;color:#ffc52e;user-select:all;-webkit-user-select:all}
-  .heja .copy,.heja a{flex:1 1 80px;display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 8px;border:3px solid transparent;border-radius:6px;background:#ffffff;color:#0b2a4a;font:700 .95rem "Helvetica Neue",Arial,sans-serif;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-  .heja .copy:active,.heja a:active{transform:scale(.97)}
+  .heja{width:100%;max-width:700px;margin-top:20px;background:#14416e;border-radius:6px;padding:10px 12px;display:flex;align-items:center;gap:10px;text-align:left}
+  .heja .info{flex:1;min-width:0;line-height:1.3}
+  .heja h2{font-size:1rem}
+  .copy{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;min-height:44px;background:none;border:0;padding:0;color:#ffffff;font:inherit;text-align:left;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .copy span{white-space:nowrap}
+  .copy strong{color:#ffc52e;user-select:text;-webkit-user-select:text}
+  .hint{font-size:.8rem}
+  .get{flex:none;display:flex;align-items:center;justify-content:center;width:100px;min-height:48px;border-radius:6px;border:3px solid transparent;background:#ffc52e;color:#0b2a4a;font-weight:700;text-decoration:none}
+  .get:active{transform:scale(.97)}
   @media (max-width:600px){.heja{margin-top:10px}}
+  @media (max-width:340px){.get{width:84px}}
   .groups{width:100%;max-width:700px;margin-top:44px}
   .groups h2{font-size:1.6rem;margin-bottom:14px}
   .picks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -63,10 +68,7 @@
   a.btn:active,a.tile:active,.split a:active{transform:scale(.97);border-color:#35b6e6}
   @media (max-width:600px){
     main{justify-content:flex-start;padding:42px 14px 28px}
-    .brand{flex-wrap:nowrap;gap:14px;margin-bottom:18px}
-    .turbine{width:72px;height:94px;flex:none}
-    .title{flex:1;width:auto;min-width:0;max-width:420px}
-    .waves{width:100%;margin-top:8px}
+    .brand{margin-bottom:18px}
     .buttons,.more{gap:10px}
     a.btn{flex-basis:100%;min-height:72px;padding:14px;font-size:1.4rem}
     .more{margin-top:28px}
@@ -93,6 +95,14 @@
   .social:focus-visible{outline:3px solid #35b6e6;outline-offset:2px}
   .tag.who{left:84px}
   .mission{top:44px}
+  .more-below{position:fixed;left:50%;bottom:10px;margin-left:-24px;width:48px;height:48px;background:none;border:0;padding:0;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;color:#ffffff;opacity:.75;-webkit-tap-highlight-color:transparent;animation:nudge 2s ease-in-out infinite;filter:drop-shadow(0 0 3px #0b2a4a)}
+  .more-below[hidden]{display:none}
+  .more-below.poof{animation:poof .45s ease-out forwards;pointer-events:none}
+  .more-below.poof svg{animation:puff .45s ease-out forwards}
+  @keyframes poof{0%{opacity:.8}100%{opacity:0}}
+  @keyframes puff{0%{transform:scale(1);filter:blur(0)}40%{transform:scale(1.35)}100%{transform:scale(1.9) translateY(-4px);filter:blur(6px)}}
+  @keyframes nudge{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(5px);opacity:.9}}
+  @media (prefers-reduced-motion:reduce){.more-below{animation:none}}
   footer{padding:18px;background:#081f37;font-size:.95rem}
   footer a{color:#ffffff}
 </style>
@@ -132,10 +142,11 @@
     <a class="btn meets" href="https://turbineswimclub.swimtopia.com/swim_meets" target="_blank" rel="noopener">Meets Registration</a>
   </nav>
   <section class="heja">
-    <p>Get the Heja app. Team code <strong id="code">JH-963943</strong></p>
-    <button type="button" class="copy">Copy</button>
-    <a href="https://apps.apple.com/app/id1157335714" target="_blank" rel="noopener">iPhone</a>
-    <a href="https://play.google.com/store/apps/details?id=com.heja.app" target="_blank" rel="noopener">Android</a>
+    <div class="info">
+      <h2>Club Communication</h2>
+      <button type="button" class="copy"><span>Heja code</span><span><strong id="code">JH-963943</strong> <span class="hint" aria-live="polite">(tap to copy)</span></span></button>
+    </div>
+    <a class="get" href="https://heja.io/download" target="_blank" rel="noopener">Get Heja</a>
   </section>
   <section class="groups">
     <h2>Practice Groups Descriptions</h2>
@@ -190,6 +201,7 @@
 <footer>
   <a href="https://turbineswimclub.swimtopia.com/" target="_blank" rel="noopener">Visit the full club website</a>
 </footer>
+<button type="button" class="more-below" aria-label="Scroll down" hidden><svg width="30" height="22" viewBox="0 0 30 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3l10 7 10-7"/><path d="M5 11l10 7 10-7" opacity=".55"/></svg></button>
 <script>
   // tap the turbine to speed it up, then it coasts back down
   var rotor = document.getElementById('rotor'), turbine = document.querySelector('.turbine');
@@ -252,13 +264,34 @@
   });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape') showMission(false); });
 
-  var copy = document.querySelector('.copy');
+  var copy = document.querySelector('.copy'), hint = copy.querySelector('.hint');
   copy.addEventListener('click', function(){
     var code = document.getElementById('code').textContent;
-    function failed(){ copy.textContent = 'Press and hold the code'; }
+    function failed(){ hint.textContent = '(press and hold)'; }
     if (!navigator.clipboard) return failed();
-    navigator.clipboard.writeText(code).then(function(){ copy.textContent = 'Copied'; }, failed);
+    navigator.clipboard.writeText(code).then(function(){ hint.textContent = '(copied)'; }, failed);
   });
+
+  // arrow shows while there is more page below and nobody has scrolled yet
+  var down = document.querySelector('.more-below');
+  var poofing = null;
+  function checkArrow(){
+    var hide = window.scrollY > 40 || document.documentElement.scrollHeight - window.innerHeight < 40;
+    if (hide) {
+      if (down.hidden || poofing) return;
+      down.classList.add('poof');
+      poofing = setTimeout(function(){ down.hidden = true; down.classList.remove('poof'); poofing = null; }, 450);
+    } else {
+      if (poofing) { clearTimeout(poofing); poofing = null; down.classList.remove('poof'); }
+      down.hidden = false;
+    }
+  }
+  down.addEventListener('click', function(){ window.scrollBy({top: window.innerHeight * 0.8, behavior: 'smooth'}); });
+  window.addEventListener('scroll', checkArrow, {passive:true});
+  window.addEventListener('resize', checkArrow);
+  window.addEventListener('load', checkArrow);
+
+  checkArrow();
 
   // hide events once their last day has passed
   var today = new Date(); today.setHours(0,0,0,0);
