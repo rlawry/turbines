@@ -19,9 +19,10 @@
   .register{background:#ffc52e;color:#0b2a4a}
   .meets{background:#ffffff;color:#0b2a4a}
   a.btn:focus-visible{outline:4px solid #35b6e6;outline-offset:4px}
-  .more{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;width:100%;max-width:700px;margin-top:20px}
-  .tile{flex:1 1 300px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;padding:14px;background:#14416e;color:#ffffff;font-size:1.25rem;font-weight:700;text-decoration:none;border:3px solid transparent}
-  .split{display:flex;gap:8px;margin-top:10px}
+  .more{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:20px;width:100%;max-width:700px;margin-top:44px}
+  .tile{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:96px;padding:14px;background:#14416e;color:#ffffff;font-size:1.25rem;font-weight:700;text-decoration:none;border:3px solid transparent}
+  .split{display:flex;gap:8px;margin-top:6px;width:100%;justify-content:center}
+  .split a{flex:1;min-width:0;max-width:120px;padding-left:2px;padding-right:2px}
   .split a{background:#ffffff;color:#0b2a4a;padding:10px 12px;font-size:1rem;text-decoration:none;border:3px solid transparent}
   a.tile:focus-visible,.split a:focus-visible{outline:4px solid #35b6e6;outline-offset:4px}
   .heja{width:100%;max-width:700px;margin-top:20px;background:#14416e;border-radius:6px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
@@ -68,10 +69,8 @@
     .waves{width:100%;margin-top:8px}
     .buttons,.more{gap:10px}
     a.btn{flex-basis:100%;min-height:72px;padding:14px;font-size:1.4rem}
-    .more{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}
+    .more{margin-top:28px}
     .tile{min-height:64px;padding:10px;font-size:1.1rem}
-    div.tile{grid-column:1/-1;order:1}
-    .tile.parents{grid-column:1/-1}
     .split{width:100%}
     .split a{flex:1}
     .events{margin-top:28px}
@@ -132,18 +131,6 @@
     <a class="btn register" href="https://turbineswimclub.swimtopia.com/register" target="_blank" rel="noopener">Registration</a>
     <a class="btn meets" href="https://turbineswimclub.swimtopia.com/swim_meets" target="_blank" rel="noopener">Meets Registration</a>
   </nav>
-  <nav class="more">
-    <a class="tile" href="https://kiefer.com/collections/team-turbine_swim_club" target="_blank" rel="noopener">Team Store</a>
-    <div class="tile">
-      <span>Record Books</span>
-      <span class="split">
-        <a href="https://turbineswimclub.swimtopia.com/records" target="_blank" rel="noopener">Short Course</a>
-        <a href="https://turbineswimclub.swimtopia.com/long-course-records" target="_blank" rel="noopener">Long Course</a>
-      </span>
-    </div>
-    <a class="tile" href="https://turbineswimclub.swimtopia.com/swim-meet-101" target="_blank" rel="noopener">Swim Meet 101</a>
-    <a class="tile parents" href="https://turbineswimclub.swimtopia.com/parents" target="_blank" rel="noopener">Parent Info</a>
-  </nav>
   <section class="heja">
     <p>Get the Heja app. Team code <strong id="code">JH-963943</strong></p>
     <button type="button" class="copy">Copy</button>
@@ -173,6 +160,18 @@
       <p><strong>Meets:</strong> Swimmers aim for championship cut times. All high school varsity swimmers are in this group.</p>
     </div>
   </section>
+  <nav class="more">
+    <a class="tile" href="https://turbineswimclub.swimtopia.com/parents" target="_blank" rel="noopener">Parent Info</a>
+    <a class="tile" href="https://turbineswimclub.swimtopia.com/swim-meet-101" target="_blank" rel="noopener">Swim Meet 101</a>
+    <a class="tile store" href="https://kiefer.com/collections/team-turbine_swim_club" target="_blank" rel="noopener">Team Store</a>
+    <div class="tile">
+      <span>Record Books</span>
+      <span class="split">
+        <a href="https://turbineswimclub.swimtopia.com/records" target="_blank" rel="noopener" aria-label="Short Course records">Short</a>
+        <a href="https://turbineswimclub.swimtopia.com/long-course-records" target="_blank" rel="noopener" aria-label="Long Course records">Long</a>
+      </span>
+    </div>
+  </nav>
   <section class="events" id="updates">
     <h2>Upcoming Events</h2>
     <ul>
